@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Nizar MSAED – Développeur Backend Java & Rust | Alternance</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0A0F1E 0%, #111827 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 48px 24px;
+    position: relative;
+  }
+
+  /* Pattern techno en fond */
+  body::before {
+    content: "</>";
+    font-size: 280px;
+    position: fixed;
+    bottom: -40px;
+    right: -40px;
+    font-family: monospace;
+    font-weight: 800;
+    color: rgba(59, 130, 246, 0.03);
+    pointer-events: none;
+    z-index: 0;
+    letter-spacing: -10px;
+  }
+
+  body::after {
+    content: "{}";
+    font-size: 200px;
+    position: fixed;
+    top: 10%;
+    left: -30px;
+    font-family: monospace;
+    font-weight: 800;
+    color: rgba(16, 185, 129, 0.02);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    width: 100%;
+    background: #FFFFFF;
+    border-radius: 32px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s ease;
+  }
+
+  .container:hover {
+    transform: translateY(-4px);
+  }
+
+  /* Bande tech animée */
+  .tech-band {
+    height: 6px;
+    background: linear-gradient(90deg, #3B82F6, #10B981, #8B5CF6, #3B82F6);
+    background-size: 300% 100%;
+    animation: gradientMove 4s ease infinite;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* En-tête */
+  .header {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    padding: 36px 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: "{ }";
+    font-size: 180px;
+    font-family: monospace;
+    position: absolute;
+    bottom: -40px;
+    right: 20px;
+    opacity: 0.08;
+    color: white;
+    font-weight: 800;
+  }
+
+  .header::after {
+    content: "⚡";
+    font-size: 100px;
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    opacity: 0.06;
+  }
+
+  .name {
+    font-size: 48px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .name span {
+    color: #60A5FA;
+    position: relative;
+    display: inline-block;
+  }
+
+  .name span::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #3B82F6, #10B981);
+    border-radius: 2px;
+  }
+
+  .title {
+    font-size: 16px;
+    font-weight: 500;
+    color: #94A3B8;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .badge-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .tech-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(59, 130, 246, 0.15);
+    backdrop-filter: blur(4px);
+    padding: 6px 14px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #CBD5E1;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    transition: all 0.2s ease;
+  }
+
+  .tech-badge:hover {
+    background: rgba(59, 130, 246, 0.3);
+    transform: scale(1.02);
+    border-color: #3B82F6;
+  }
+
+  .tech-badge i, .tech-badge img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .tagline {
+    font-size: 14px;
+    color: #94A3B8;
+    line-height: 1.5;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .tagline span i {
+    margin-right: 8px;
+    color: #3B82F6;
+  }
+
+  /* Corps deux colonnes */
+  .two-columns {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .sidebar {
+    width: 34%;
+    background: #F8FAFE;
+    padding: 32px 24px;
+    border-right: 1px solid #E2E8F0;
+  }
+
+  .main {
+    width: 66%;
+    padding: 32px 28px;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #3B82F6;
+    border-bottom: 2px solid #E2E8F0;
+    padding-bottom: 8px;
+  }
+
+  .section-title i {
+    font-size: 14px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #334155;
+  }
+
+  .contact-item i {
+    width: 20px;
+    color: #3B82F6;
+  }
+
+  .contact-item a {
+    color: #334155;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-item a:hover {
+    color: #3B82F6;
+  }
+
+  /* Lien CV interactif avec badge de présence */
+  .cv-link {
+    color: #3B82F6;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    position: relative;
+    font-weight: 500;
+  }
+  .cv-link:hover {
+    text-decoration: underline;
+    transform: translateX(2px);
+  }
+  .online-badge {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: #10B981;
+    border-radius: 50%;
+    margin-left: 8px;
+    animation: pulse 1.5s infinite;
+    box-shadow: 0 0 4px #10B981;
+  }
+  @keyframes pulse {
+    0% { opacity: 0.4; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+  }
+
+  .skill-group {
+    margin-bottom: 20px;
+  }
+
+  .skill-group strong {
+    font-size: 12px;
+    color: #1E293B;
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .skill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    border: 1px solid #E2E8F0;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #1E293B;
+    margin: 4px 5px 4px 0;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
+
+  .skill-tag:hover {
+    border-color: #3B82F6;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(59,130,246,0.1);
+  }
+
+  .skill-tag i, .skill-tag img {
+    width: 14px;
+    height: 14px;
+  }
+
+  .lang-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  .lang-name {
+    font-weight: 500;
+    color: #1E293B;
+  }
+
+  .lang-level {
+    color: #64748B;
+  }
+
+  /* Expériences */
+  .exp-item {
+    margin-bottom: 28px;
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid #E2E8F0;
+    transition: border-color 0.2s;
+  }
+
+  .exp-item:hover {
+    border-left-color: #3B82F6;
+  }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .exp-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0F172A;
+  }
+
+  .exp-date {
+    font-size: 11px;
+    font-weight: 600;
+    color: #3B82F6;
+    background: #EFF6FF;
+    padding: 2px 10px;
+    border-radius: 20px;
+  }
+
+  .exp-company {
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748B;
+    margin-bottom: 8px;
+  }
+
+  .exp-desc {
+    list-style: none;
+  }
+
+  .exp-desc li {
+    font-size: 12.5px;
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: 6px;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .exp-desc li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: #3B82F6;
+    font-size: 12px;
+  }
+
+  /* Projets */
+  .project-item {
+    background: #F8FAFE;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+    transition: all 0.2s ease;
+    border: 1px solid #E2E8F0;
+  }
+
+  .project-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-color: #CBD5E1;
+  }
+
+  .project-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0F172A;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .project-title i {
+    color: #3B82F6;
+  }
+
+  .project-desc {
+    font-size: 11.5px;
+    color: #475569;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .project-tech span {
+    background: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 500;
+    color: #3B82F6;
+    border: 1px solid #E2E8F0;
+  }
+
+  .github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: #3B82F6;
+    text-decoration: none;
+  }
+
+  .github-link:hover {
+    text-decoration: underline;
+  }
+
+  hr {
+    border: none;
+    height: 1px;
+    background: #E2E8F0;
+    margin: 20px 0;
+  }
+
+  .footer-note {
+    background: #F8FAFE;
+    padding: 16px 32px;
+    text-align: center;
+    font-size: 11px;
+    color: #64748B;
+    border-top: 1px solid #E2E8F0;
+  }
+
+  .footer-note a {
+    color: #3B82F6;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .footer-note a:hover {
+    text-decoration: underline;
+  }
+
+  /* Responsive */
+  @media (max-width: 750px) {
+    .sidebar, .main {
+      width: 100%;
+    }
+    .sidebar {
+      border-right: none;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .name {
+      font-size: 36px;
+    }
+    .tagline {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+
+  @media print {
+    body {
+      background: white;
+      padding: 0;
+    }
+    .container {
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .tech-band {
+      print-color-adjust: exact;
+    }
+    .header {
+      print-color-adjust: exact;
+    }
+    .online-badge {
+      print-color-adjust: exact;
+    }
+    .project-item:hover, .skill-tag:hover, .exp-item:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="tech-band"></div>
+
+  <div class="header">
+    <div class="name">Nizar <span>MSAED</span></div>
+    <div class="title">Développeur Backend · Java & Rust · Recherche alternance</div>
+    <div class="badge-container">
+      <span class="tech-badge"><i class="fab fa-java"></i> Java 17+</span>
+      <span class="tech-badge"><i class="fas fa-cog"></i> Rust</span>
+      <span class="tech-badge"><i class="fas fa-leaf"></i> Spring Boot</span>
+      <span class="tech-badge"><i class="fas fa-database"></i> PostgreSQL</span>
+      <span class="tech-badge"><i class="fab fa-github"></i> Git / CI/CD</span>
+      <span class="tech-badge"><i class="fab fa-docker"></i> Docker</span>
+    </div>
+    <div class="tagline">
+      <span><i class="fas fa-check-circle"></i> 2 ans support Apple · rigueur & diagnostic</span>
+      <span><i class="fas fa-check-circle"></i> 11 ans gestion atelier · autonomie & organisation</span>
+      <span><i class="fas fa-check-circle"></i> SQL expérimenté · PostgreSQL, MySQL, SQL Server</span>
+    </div>
+  </div>
+
+  <div class="two-columns">
+    <div class="sidebar">
+      <div class="section">
+        <div class="section-title"><i class="fas fa-address-card"></i> Contact</div>
+        <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Bd Pierre Paul Riquet, 31000 Toulouse</div>
+        <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:sayanizar@gmail.com">sayanizar@gmail.com</a></div>
+        <div class="contact-item"><i class="fas fa-phone"></i> 06 09 77 43 12</div>
+        <div class="contact-item"><i class="fab fa-github"></i> <a href="https://github.com/nizarmsaed" target="_blank">github.com/nizarmsaed</a></div>
+        <div class="contact-item"><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/nizar-msaed" target="_blank">linkedin.com/in/nizar-msaed</a></div>
+        <div class="contact-item">
+          <i class="fas fa-globe"></i>
+          <a href="https://nizarmsaed.github.io/cv-nizar-msaed/" target="_blank" class="cv-link" title="Ouvrir mon CV en ligne">
+            nizarmsaed.github.io/cv-nizar-msaed/
+          </a>
+          <span class="online-badge"></span>
+        </div>
+        <div class="contact-item"><i class="fas fa-car"></i> Permis B</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><i class="fas fa-code"></i> Stack technique</div>
+        <div class="skill-group">
+          <strong>Langages</strong>
+          <span class="skill-tag"><i class="fab fa-java"></i> Java (intermédiaire)</span>
+          <span class="skill-tag"><i class="fas fa-cog"></i> Rust (apprentissage)</span>
+          <span class="skill-tag"><i class="fab fa-python"></i> Python</span>
+          <span class="skill-tag"><i class="fab fa-js"></i> TypeScript</span>
+        </div>
+        <div class="skill-group">
+          <strong>Frameworks & Outils</strong>
+          <span class="skill-tag">Spring Boot</span>
+          <span class="skill-tag">Hibernate / JPA</span>
+          <span class="skill-tag">Maven / Gradle</span>
+          <span class="skill-tag">JUnit / Mockito</span>
+          <span class="skill-tag">Swagger / OpenAPI</span>
+        </div>
+        <div class="skill-group">
+          <strong>Bases de données</strong>
+          <span class="skill-tag"><i class="fas fa-database"></i> PostgreSQL</span>
+          <span class="skill-tag"><i class="fas fa-database"></i> MySQL</span>
+          <span class="skill-tag"><i class="fas fa-database"></i> SQL Server</span>
+          <span class="skill-tag">SQL (JOIN, agrégations, sous-requêtes)</span>
+        </div>
+        <div class="skill-group">
+          <strong>DevOps & Outils</strong>
+          <span class="skill-tag"><i class="fab fa-git-alt"></i> Git / GitHub</span>
+          <span class="skill-tag"><i class="fab fa-docker"></i> Docker (bases)</span>
+          <span class="skill-tag">GitHub Actions</span>
+          <span class="skill-tag">Postman</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><i class="fas fa-language"></i> Langues</div>
+        <div class="lang-item"><span class="lang-name">Français</span><span class="lang-level">C2 (courant)</span></div>
+        <div class="lang-item"><span class="lang-name">Italien</span><span class="lang-level">C1</span></div>
+        <div class="lang-item"><span class="lang-name">Anglais</span><span class="lang-level">B2 (technique)</span></div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="section">
+        <div class="section-title"><i class="fas fa-briefcase"></i> Expériences professionnelles</div>
+        
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-title">Conseiller Support & Relation Usagers</span>
+            <span class="exp-date">08/2023 – 08/2025</span>
+          </div>
+          <div class="exp-company">Teleperformance / Apple – Athènes, Grèce</div>
+          <ul class="exp-desc">
+            <li>Diagnostic et résolution de problèmes techniques complexes (iOS/macOS)</li>
+            <li>Suivi des demandes via outils CRM, respect des procédures et indicateurs de performance</li>
+            <li>Accompagnement pédagogique d'utilisateurs de tous niveaux</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-title">Responsable d'équipe & Extraction de données SQL</span>
+            <span class="exp-date">03/2010 – 02/2012</span>
+          </div>
+          <div class="exp-company">World Business Consulting – Tunis, Tunisie</div>
+          <ul class="exp-desc">
+            <li><strong>SQL :</strong> Extraction et analyse de données via requêtes complexes (SELECT, JOIN, agrégations) sur PostgreSQL</li>
+            <li>Construction de tableaux de bord pour pilotage d'équipe commerciale</li>
+            <li>Management d'équipe : fixation d'objectifs, suivi des performances</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-title">Technicien Support Informatique</span>
+            <span class="exp-date">01/2008 – 03/2010</span>
+          </div>
+          <div class="exp-company">World Business Consulting – Tunis, Tunisie</div>
+          <ul class="exp-desc">
+            <li>Installation et configuration de postes Windows, maintenance réseau</li>
+            <li>Support utilisateur : diagnostic, résolution, documentation</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><i class="fas fa-folder-open"></i> Projets backend</div>
+
+        <div class="project-item">
+          <div class="project-title">
+            <i class="fab fa-java"></i> SogeTask – Gestion de ressources
+          </div>
+          <div class="project-desc">
+            Plateforme d'assignation de consultants à des missions avec tableau de bord. API REST complète avec Spring Boot, sécurité Spring Security, persistance PostgreSQL.
+          </div>
+          <div class="project-tech">
+            <span>Java 17</span><span>Spring Boot</span><span>PostgreSQL</span><span>JUnit</span><span>Docker</span>
+          </div>
+          <a href="https://github.com/nizarmsaed/sogetask-backend" target="_blank" class="github-link"><i class="fab fa-github"></i> github.com/nizarmsaed/sogetask-backend</a>
+        </div>
+
+        <div class="project-item">
+          <div class="project-title">
+            <i class="fab fa-python"></i> Sudoku Pro – Solveur IA & interface graphique
+          </div>
+          <div class="project-desc">
+            Algorithme de backtracking récursif, génération procédurale de grilles, interface CustomTkinter, persistance SQLite (leaderboard).
+          </div>
+          <div class="project-tech">
+            <span>Python 3</span><span>CustomTkinter</span><span>SQLite</span><span>Backtracking</span>
+          </div>
+          <a href="https://github.com/nizarmsaed/Sudoku_App" target="_blank" class="github-link"><i class="fab fa-github"></i> github.com/nizarmsaed/Sudoku_App</a>
+        </div>
+
+        <div class="project-item">
+          <div class="project-title">
+            <i class="fas fa-database"></i> Extraction & Analyse de données (SQL)
+          </div>
+          <div class="project-desc">
+            Expérience professionnelle : requêtes complexes SELECT multi-tables, JOIN, GROUP BY, HAVING, sous-requêtes. Automatisation des reportings.
+          </div>
+          <div class="project-tech">
+            <span>PostgreSQL</span><span>MySQL</span><span>SQL Server</span><span>SQL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><i class="fas fa-graduation-cap"></i> Formation</div>
+        <div class="exp-item" style="margin-bottom: 0;">
+          <div class="exp-header">
+            <span class="exp-title">Licence Informatique (en cours)</span>
+            <span class="exp-date">2025 – 2026</span>
+          </div>
+          <div class="exp-company">CNAM Midi-Pyrénées, Toulouse</div>
+          <div class="exp-header" style="margin-top: 12px;">
+            <span class="exp-title">Licence Informatique</span>
+            <span class="exp-date">2004 – 2008</span>
+          </div>
+          <div class="exp-company">Institut Supérieur d'Informatique, Ariana</div>
+          <div class="exp-header" style="margin-top: 12px;">
+            <span class="exp-title">Licence Philosophie</span>
+            <span class="exp-date">2019 – 2023</span>
+          </div>
+          <div class="exp-company">Université 9 Avril, Tunis</div>
+        </div>
+      </div>
+
+      <hr>
+
+      <div style="font-size: 11px; color: #3B82F6; text-align: center; margin-top: 8px;">
+        <i class="fab fa-rust"></i> En apprentissage actif : Rust (ownership, borrowing, structs, enums, pattern matching)
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <i class="fas fa-code"></i> Disponible pour une alternance à partir de septembre 2026 · Mobile sur Toulouse et région · 
+    <a href="https://nizarmsaed.github.io/cv-nizar-msaed/" target="_blank">🔗 Version interactive en ligne</a>
+  </div>
+</div>
+</body>
+</html>
